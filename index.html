@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TVS Showroom Smart Assistant — Chennai Local Dealer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tvs-gradient {
+      background: linear-gradient(135deg, #0f2a6b 0%, #1d4ed8 55%, #b91c1c 100%);
+    }
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+    input[type="range"] {
+      accent-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="tvs-gradient text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/25 font-extrabold tracking-tight text-lg">
+          TVS
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 id="hdrTitle" class="font-bold text-base sm:text-lg leading-tight">Smart Showroom Assistant</h1>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/90 text-white">Live Demo</span>
+          </div>
+          <p id="hdrAddress" class="text-xs text-blue-100 mt-0.5">Velachery Main Rd, Pallikaranai, Chennai 600100</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="branchSelect" aria-label="Select Showroom Branch" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium rounded-lg px-2.5 py-1.5 border border-white/25 focus:outline-none">
+          <option value="pallikaranai" class="text-slate-900">Pallikaranai</option>
+          <option value="velachery" class="text-slate-900">Velachery</option>
+          <option value="medavakkam" class="text-slate-900">Medavakkam</option>
+        </select>
+
+        <button id="langToggle" type="button" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold rounded-lg px-3 py-1.5 border border-white/25 transition">
+          தமிழ்
+        </button>
+
+        <button id="openLeadsBtn" type="button" class="bg-white text-blue-950 hover:bg-blue-50 text-xs sm:text-sm font-bold rounded-lg px-3 py-1.5 shadow flex items-center gap-1.5 transition">
+          <i data-lucide="inbox" class="w-4 h-4"></i>
+          <span id="leadsBtnLabel">Dealer Leads</span>
+          <span id="leadsCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-xs">1</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white/10 border-t border-white/15">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar">
+        <button data-tab="emi" class="tab-btn tab-active whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          <span data-i18n="tabEmi">On-Road &amp; EMI</span>
+        </button>
+        <button data-tab="testride" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/15 flex items-center gap-1.5 transition">
+          <i data-lucide="bike" class="w-4 h-4"></i>
+          <span data-i18n="tabTestRide">Ready Stock &amp; Test Ride</span>
+        </button>
+        <button data-tab="service" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/15 flex items-center gap-1.5 transition">
+          <i data-lucide="wrench" class="w-4 h-4"></i>
+          <span data-i18n="tabService">Service &amp; Live Status</span>
+        </button>
+        <button data-tab="exchange" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/15 flex items-center gap-1.5 transition">
+          <i data-lucide="repeat" class="w-4 h-4"></i>
+          <span data-i18n="tabExchange">Old Bike Exchange</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+    <!-- TAB 1: ON-ROAD PRICE & EMI -->
+    <section id="panel-emi" class="tab-panel space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="emiHeading">Local On-Road Price &amp; Instant EMI</h2>
+          <p class="text-sm text-slate-600" data-i18n="emiSub">Select a TVS model to view Chennai RTO + Insurance breakup and monthly EMI.</p>
+        </div>
+        <div id="categoryFilters" class="flex flex-wrap gap-1.5">
+          <button data-cat="All" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-900 text-white">All</button>
+          <button data-cat="Motorcycles" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Motorcycles</button>
+          <button data-cat="Scooters" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Scooters</button>
+          <button data-cat="Electric" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Electric</button>
+          <button data-cat="Mopeds" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">Mopeds</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Vehicle Cards -->
+        <div id="vehicleGrid" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Interactive EMI Calculator -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-32 space-y-4">
+          <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700" data-i18n="calcBadge">Instant Finance Estimate</span>
+              <h3 id="calcModelName" class="text-lg font-bold text-slate-900 mt-0.5">TVS Apache RTR 160 4V</h3>
+            </div>
+            <span id="calcStockTag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">In Stock</span>
+          </div>
+
+          <div>
+            <label for="variantSelect" class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="variantLabel">Select Variant</label>
+            <select id="variantSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+          </div>
+
+          <!-- Price Breakup -->
+          <div class="bg-slate-50 rounded-xl p-3.5 space-y-1.5 text-sm">
+            <div class="flex justify-between text-slate-600">
+              <span data-i18n="exShowroom">Ex-Showroom (Chennai)</span>
+              <span id="breakEx" class="font-semibold text-slate-900">₹1,14,690</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span data-i18n="rtoIns">RTO + Insurance (Est.)</span>
+              <span id="breakRto" class="font-semibold text-slate-900">₹24,631</span>
+            </div>
+            <div class="flex justify-between pt-1.5 border-t border-slate-200 font-bold text-slate-900">
+              <span data-i18n="onRoadTotal">Chennai On-Road Price</span>
+              <span id="breakOnRoad" class="text-blue-800 text-base">₹1,39,321</span>
+            </div>
+          </div>
+
+          <!-- Down Payment Slider -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-600" data-i18n="downPayment">Down Payment</span>
+              <span id="dpValue" class="text-blue-800 font-bold">₹25,000</span>
+            </div>
+            <input id="dpSlider" type="range" min="10000" max="80000" step="1000" value="25000" class="w-full" />
+          </div>
+
+          <!-- Tenure -->
+          <div>
+            <span class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="tenureLabel">Loan Tenure (Months)</span>
+            <div id="tenureGroup" class="grid grid-cols-4 gap-2">
+              <button data-months="12" class="tenure-btn py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">12M</button>
+              <button data-months="24" class="tenure-btn py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">24M</button>
+              <button data-months="36" class="tenure-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-900 text-white border border-blue-900">36M</button>
+              <button data-months="48" class="tenure-btn py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">48M</button>
+            </div>
+          </div>
+
+          <!-- Interest Rate Slider -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-600" data-i18n="interestRate">Interest Rate (p.a.)</span>
+              <span id="rateValue" class="text-blue-800 font-bold">9.5%</span>
+            </div>
+            <input id="rateSlider" type="range" min="7.5" max="15" step="0.5" value="9.5" class="w-full" />
+          </div>
+
+          <!-- Monthly EMI Output -->
+          <div class="rounded-xl bg-blue-950 text-white p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-blue-200" data-i18n="monthlyEmi">Estimated Monthly EMI</p>
+              <p id="emiResult" class="text-2xl font-extrabold mt-0.5">₹3,663<span class="text-xs font-normal text-blue-200">/mo</span></p>
+            </div>
+            <div class="text-right text-xs text-blue-200">
+              <p><span data-i18n="loanAmt">Loan:</span> <strong id="loanResult" class="text-white">₹1,14,321</strong></p>
+              <p class="mt-0.5"><span data-i18n="totalInt">Interest:</span> <strong id="intResult" class="text-white">₹17,547</strong></p>
+            </div>
+          </div>
+
+          <!-- WhatsApp Quote Action -->
+          <div class="space-y-2 pt-1">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="quoteName" type="text" placeholder="Your Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <input id="quotePhone" type="tel" placeholder="Mobile (10 digits)" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <button id="sendQuoteBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span data-i18n="whatsappBtn">Get Instant WhatsApp Quote</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: READY STOCK & TEST RIDE -->
+    <section id="panel-testride" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="trHeading">Branch Ready Stock &amp; Priority Test Ride</h2>
+        <p class="text-sm text-slate-600" data-i18n="trSub">Check live showroom availability and book a 15-minute test ride without waiting.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Ready Stock List -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="package-check" class="w-4 h-4 text-blue-700"></i>
+              <span id="stockBranchTitle">Pallikaranai Ready Stock</span>
+            </h3>
+            <span class="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-full">Updated Today</span>
+          </div>
+          <div id="readyStockList" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <!-- Test Ride Form -->
+        <form id="testRideForm" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h3 class="font-bold text-lg text-slate-900" data-i18n="bookTrTitle">Book a Free Test Ride</h3>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="chooseVehicle">Choose Vehicle</label>
+            <select id="trVehicle" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="prefDate">Preferred Date</label>
+              <input id="trDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="timeSlot">Time Slot</label>
+              <select id="trSlot" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="10:30 AM - 12:00 PM">10:30 AM - 12:00 PM</option>
+                <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+                <option value="04:30 PM - 06:30 PM">04:30 PM - 06:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="custName">Customer Name</label>
+            <input id="trName" type="text" required placeholder="e.g., Karthik S" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="custPhone">Mobile Number</label>
+            <input id="trPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm shadow transition" data-i18n="confirmTrBtn">
+            Confirm Test Ride Slot
+          </button>
+          <div id="trConfirmation" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: SERVICE BOOKING & LIVE TRACKER -->
+    <section id="panel-service" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="srvHeading">Service Booking &amp; Live Job Tracker</h2>
+        <p class="text-sm text-slate-600" data-i18n="srvSub">Book periodic maintenance in 10 seconds or track your bike's live workshop status.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Live Tracker -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+            <i data-lucide="activity" class="w-5 h-5 text-red-600"></i>
+            <span data-i18n="trackTitle">Live Service Status Tracker</span>
+          </h3>
+          <div class="flex gap-2">
+            <input id="jobIdInput" type="text" value="TVS-PK-104" placeholder="Enter Job Card ID" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <button id="trackJobBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm transition" data-i18n="trackBtn">Track</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-500">Sample Job Cards:</span>
+            <button type="button" data-job="TVS-PK-104" class="sample-job px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-100 font-semibold text-blue-900">TVS-PK-104 (Washing)</button>
+            <button type="button" data-job="TVS-VL-208" class="sample-job px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-100 font-semibold text-blue-900">TVS-VL-208 (Ready)</button>
+          </div>
+
+          <div id="trackerResult" class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-4"></div>
+        </div>
+
+        <!-- Quick Service Booking -->
+        <form id="serviceForm" class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h3 class="font-bold text-lg text-slate-900" data-i18n="bookSrvTitle">Quick Service Slot Booking</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="regNo">Vehicle Reg. Number</label>
+              <input id="srvReg" type="text" required placeholder="TN 14 AB 4521" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="srvModel">TVS Model</label>
+              <select id="srvModel" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="srvType">Service Type</label>
+              <select id="srvType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="Periodic Service">Periodic Service (Free / Paid)</option>
+                <option value="Express 90-Min Service">Express 90-Min Service</option>
+                <option value="General Checkup &amp; Wash">General Checkup &amp; Wash</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="srvDate">Drop-off Date</label>
+              <input id="srvDate" type="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="custPhone">Mobile Number</label>
+            <input id="srvPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow transition" data-i18n="confirmSrvBtn">
+            Book Service Slot
+          </button>
+          <div id="srvConfirmation" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: OLD BIKE EXCHANGE -->
+    <section id="panel-exchange" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900" data-i18n="exHeading">Old Two-Wheeler Exchange Estimator</h2>
+        <p class="text-sm text-slate-600" data-i18n="exSub">Get an instant indicative trade-in value + showroom exchange bonus toward a new TVS.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="oldType">Existing Vehicle Type</label>
+              <select id="oldType" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="scooter">110cc / 125cc Scooter</option>
+                <option value="commuter">100cc - 125cc Commuter Bike</option>
+                <option value="sports">150cc - 200cc Sports Bike</option>
+                <option value="moped">Moped (XL100 / Similar)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="oldYear">Registration Year</label>
+              <select id="oldYear" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022" selected>2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2016">2016 or older</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5" data-i18n="oldCond">Vehicle Condition</label>
+            <div id="condGroup" class="grid grid-cols-3 gap-2">
+              <button type="button" data-cond="excellent" class="cond-btn py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50">Excellent</button>
+              <button type="button" data-cond="good" class="cond-btn py-2 rounded-xl text-xs font-semibold bg-blue-900 text-white border border-blue-900">Good</button>
+              <button type="button" data-cond="fair" class="cond-btn py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50">Fair</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="upgradeTo">Upgrade To (New TVS Model)</label>
+            <select id="exTargetModel" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Indicative Trade-In Offer</span>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                <p class="text-xs text-slate-500" data-i18n="estValue">Est. Old Bike Value</p>
+                <p id="exOldVal" class="text-xl font-extrabold text-slate-900 mt-1">₹42,000</p>
+              </div>
+              <div class="bg-emerald-50 rounded-xl p-3.5 border border-emerald-200">
+                <p class="text-xs text-emerald-800" data-i18n="exBonus">Dealer Exchange Bonus</p>
+                <p id="exBonusVal" class="text-xl font-extrabold text-emerald-700 mt-1">+ ₹4,000</p>
+              </div>
+            </div>
+            <div class="bg-blue-950 text-white rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-blue-200" data-i18n="netPayable">Net Effective On-Road Price</p>
+                <p id="exNetPrice" class="text-2xl font-extrabold mt-0.5">₹93,321</p>
+              </div>
+              <span class="text-xs bg-white/15 px-2.5 py-1 rounded-lg">Subject to physical inspection</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="exName" type="text" placeholder="Your Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              <input id="exPhone" type="tel" placeholder="Mobile (10 digits)" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <button id="claimExBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm shadow transition" data-i18n="claimExBtn">
+              Lock Exchange Bonus &amp; Request Inspection
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    <p>Demo Prototype for Local TVS Dealerships (Chennai) • Indicative Chennai On-Road &amp; Ex-Showroom Prices (Dec 2026). Final quote varies by accessories &amp; dealer offers.</p>
+  </footer>
+
+  <!-- Dealer Leads Modal -->
+  <div id="leadsModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="font-bold text-slate-900">Showroom Manager — Live Lead Inbox</h3>
+          <p class="text-xs text-slate-500">Every customer quote, test ride, service, or exchange request lands here instantly.</p>
+        </div>
+        <button id="closeLeadsBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-200 text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="leadsList" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script>
+    // Grounded Chennai Pricing Data (Dec 2026)
+    const BRANCHES = {
+      pallikaranai: {
+        name: "Pallikaranai",
+        address: "Velachery Main Rd, Pallikaranai, Chennai 600100",
+        stockTag: "Same-Day Delivery"
+      },
+      velachery: {
+        name: "Velachery",
+        address: "100 Feet Bypass Rd, Velachery, Chennai 600042",
+        stockTag: "Ready Stock"
+      },
+      medavakkam: {
+        name: "Medavakkam",
+        address: "Tambaram-Velachery Rd, Medavakkam, Chennai 600100",
+        stockTag: "24-Hr Delivery"
+      }
+    };
+
+    const VEHICLES = [
+      {
+        id: "apache1604v",
+        name: "TVS Apache RTR 160 4V",
+        category: "Motorcycles",
+        spec: "159.7 cc • 41.4 kmpl (ARAI)",
+        stock: "In Stock",
+        delivery: "Same-Day Delivery",
+        colors: ["#dc2626", "#111827", "#1d4ed8"],
+        variants: [
+          { name: "RM Disc (Black Edition)", ex: 114690, onRoad: 139321 },
+          { name: "Dual Channel ABS with USD", ex: 133040, onRoad: 160181 },
+          { name: "TFT with Map Mirroring", ex: 141740, onRoad: 170072 }
+        ]
+      },
+      {
+        id: "raider125",
+        name: "TVS Raider 125",
+        category: "Motorcycles",
+        spec: "124.8 cc • SmartXonnect",
+        stock: "In Stock",
+        delivery: "Same-Day Delivery",
+        colors: ["#eab308", "#dc2626", "#111827"],
+        variants: [
+          { name: "Drum (Base)", ex: 88600, onRoad: 108918 },
+          { name: "iGO Edition", ex: 97000, onRoad: 118318 },
+          { name: "Top Spec TFT", ex: 104500, onRoad: 128460 }
+        ]
+      },
+      {
+        id: "jupiter110",
+        name: "TVS Jupiter 110",
+        category: "Scooters",
+        spec: "113.3 cc • Family Scooter",
+        stock: "In Stock",
+        delivery: "Same-Day Delivery",
+        colors: ["#1e40af", "#64748b", "#be123c"],
+        variants: [
+          { name: "Drum (Base)", ex: 79979, onRoad: 96908 },
+          { name: "Disc SmartXonnect", ex: 92974, onRoad: 109045 },
+          { name: "Dual Tone Top", ex: 96074, onRoad: 116421 }
+        ]
+      },
+      {
+        id: "iqube",
+        name: "TVS iQube Electric",
+        category: "Electric",
+        spec: "Electric • PM E-DRIVE Eligible",
+        stock: "Limited Stock",
+        delivery: "24-Hr Delivery",
+        colors: ["#0d9488", "#e2e8f0", "#334155"],
+        variants: [
+          { name: "2.3 kWh (Base)", ex: 117239, onRoad: 119631 },
+          { name: "3.1 kWh", ex: 137216, onRoad: 145000 },
+          { name: "3.5 kWh", ex: 142500, onRoad: 150747 }
+        ]
+      },
+      {
+        id: "xl100",
+        name: "TVS XL100 Heavy Duty",
+        category: "Mopeds",
+        spec: "99.7 cc • Utility Moped",
+        stock: "In Stock",
+        delivery: "Same-Day Delivery",
+        colors: ["#15803d", "#111827", "#b91c1c"],
+        variants: [
+          { name: "Heavy Duty Kick/Self (Est. On-Road)", ex: 47619, onRoad: 58500 }
+        ]
+      }
+    ];
+
+    const JOB_CARDS = {
+      "TVS-PK-104": {
+        id: "TVS-PK-104",
+        vehicle: "TVS Jupiter 110 (TN 14 AA 7820)",
+        stageIndex: 3,
+        eta: "Ready by 5:30 PM Today",
+        advisor: "Suresh (Service Advisor)"
+      },
+      "TVS-VL-208": {
+        id: "TVS-VL-208",
+        vehicle: "TVS Apache RTR 160 4V (TN 07 CX 1190)",
+        stageIndex: 4,
+        eta: "Ready for Pickup Now",
+        advisor: "Prakash (Service Advisor)"
+      }
+    };
+
+    const I18N = {
+      en: {
+        hdrTitle: "Smart Showroom Assistant",
+        leadsBtnLabel: "Dealer Leads",
+        tabEmi: "On-Road & EMI",
+        tabTestRide: "Ready Stock & Test Ride",
+        tabService: "Service & Live Status",
+        tabExchange: "Old Bike Exchange",
+        emiHeading: "Local On-Road Price & Instant EMI",
+        emiSub: "Select a TVS model to view Chennai RTO + Insurance breakup and monthly EMI.",
+        calcBadge: "Instant Finance Estimate",
+        variantLabel: "Select Variant",
+        exShowroom: "Ex-Showroom (Chennai)",
+        rtoIns: "RTO + Insurance (Est.)",
+        onRoadTotal: "Chennai On-Road Price",
+        downPayment: "Down Payment",
+        tenureLabel: "Loan Tenure (Months)",
+        interestRate: "Interest Rate (p.a.)",
+        monthlyEmi: "Estimated Monthly EMI",
+        loanAmt: "Loan:",
+        totalInt: "Interest:",
+        whatsappBtn: "Get Instant WhatsApp Quote",
+        trHeading: "Branch Ready Stock & Priority Test Ride",
+        trSub: "Check live showroom availability and book a 15-minute test ride without waiting.",
+        bookTrTitle: "Book a Free Test Ride",
+        chooseVehicle: "Choose Vehicle",
+        prefDate: "Preferred Date",
+        timeSlot: "Time Slot",
+        custName: "Customer Name",
+        custPhone: "Mobile Number",
+        confirmTrBtn: "Confirm Test Ride Slot",
+        srvHeading: "Service Booking & Live Job Tracker",
+        srvSub: "Book periodic maintenance in 10 seconds or track your bike's live workshop status.",
+        trackTitle: "Live Service Status Tracker",
+        trackBtn: "Track",
+        bookSrvTitle: "Quick Service Slot Booking",
+        regNo: "Vehicle Reg. Number",
+        srvModel: "TVS Model",
+        srvType: "Service Type",
+        srvDate: "Drop-off Date",
+        confirmSrvBtn: "Book Service Slot",
+        exHeading: "Old Two-Wheeler Exchange Estimator",
+        exSub: "Get an instant indicative trade-in value + showroom exchange bonus toward a new TVS.",
+        oldType: "Existing Vehicle Type",
+        oldYear: "Registration Year",
+        oldCond: "Vehicle Condition",
+        upgradeTo: "Upgrade To (New TVS Model)",
+        estValue: "Est. Old Bike Value",
+        exBonus: "Dealer Exchange Bonus",
+        netPayable: "Net Effective On-Road Price",
+        claimExBtn: "Lock Exchange Bonus & Request Inspection"
+      },
+      ta: {
+        hdrTitle: "ஸ்மார்ட் ஷோரூம் உதவியாளர்",
+        leadsBtnLabel: "டீலர் லீட்ஸ்",
+        tabEmi: "ஆன்-ரோடு விலை & EMI",
+        tabTestRide: "ரெடி ஸ்டாக் & டெஸ்ட் ரைடு",
+        tabService: "சர்வீஸ் & லைவ் ஸ்டேட்டஸ்",
+        tabExchange: "பழைய பைக் எக்ஸ்சேஞ்ச்",
+        emiHeading: "சென்னை ஆன்-ரோடு விலை & உடனடி EMI",
+        emiSub: "நீங்கள் விரும்பும் TVS மாடலைத் தேர்வு செய்து RTO, இன்சூரன்ஸ் மற்றும் மாத EMI-ஐ பாருங்கள்.",
+        calcBadge: "உடனடி ஃபைனான்ஸ் கணக்கீடு",
+        variantLabel: "வேரியண்ட் தேர்வு",
+        exShowroom: "எக்ஸ்-ஷோரூம் (சென்னை)",
+        rtoIns: "RTO + இன்சூரன்ஸ் (தோராயமாக)",
+        onRoadTotal: "சென்னை ஆன்-ரோடு விலை",
+        downPayment: "முன்பணம் (Down Payment)",
+        tenureLabel: "கடன் காலம் (மாதங்கள்)",
+        interestRate: "வட்டி விகிதம் (ஆண்டுக்கு)",
+        monthlyEmi: "மாதாந்திர EMI (தோராயமாக)",
+        loanAmt: "கடன்:",
+        totalInt: "வட்டி:",
+        whatsappBtn: "WhatsApp-ல் Quote பெறுங்கள்",
+        trHeading: "ஷோரூம் ரெடி ஸ்டாக் & டெஸ்ட் ரைடு முன்பதிவு",
+        trSub: "இப்போது கையிருப்பில் உள்ள வண்டிகளைப் பார்த்து, காத்திருக்காமல் டெஸ்ட் ரைடு புக் செய்யுங்கள்.",
+        bookTrTitle: "இலவச டெஸ்ட் ரைடு முன்பதிவு",
+        chooseVehicle: "வண்டியைத் தேர்வு செய்யவும்",
+        prefDate: "தேதி",
+        timeSlot: "நேரம்",
+        custName: "உங்கள் பெயர்",
+        custPhone: "மொபைல் எண்",
+        confirmTrBtn: "டெஸ்ட் ரைடு உறுதி செய்",
+        srvHeading: "சர்வீஸ் புக்கிங் & லைவ் ஸ்டேட்டஸ்",
+        srvSub: "10 வினாடியில் சர்வீஸ் ஸ்லாட் புக் செய்யுங்கள் அல்லது வண்டியின் நிலையைப் பாருங்கள்.",
+        trackTitle: "லைவ் சர்வீஸ் ஸ்டேட்டஸ்",
+        trackBtn: "பார்",
+        bookSrvTitle: "உடனடி சர்வீஸ் முன்பதிவு",
+        regNo: "வண்டி எண்",
+        srvModel: "TVS மாடல்",
+        srvType: "சர்வீஸ் வகை",
+        srvDate: "தேதி",
+        confirmSrvBtn: "சர்வீஸ் புக் செய்",
+        exHeading: "பழைய வண்டி எக்ஸ்சேஞ்ச் மதிப்பீடு",
+        exSub: "உங்கள் பழைய வண்டியின் மதிப்பு மற்றும் ஷோரூம் எக்ஸ்சேஞ்ச் போனஸை உடனே தெரிந்துகொள்ளுங்கள்.",
+        oldType: "பழைய வண்டி வகை",
+        oldYear: "பதிவு செய்த வருடம்",
+        oldCond: "வண்டியின் நிலை",
+        upgradeTo: "புதிய TVS மாடல்",
+        estValue: "பழைய வண்டி மதிப்பு",
+        exBonus: "டீலர் எக்ஸ்சேஞ்ச் போனஸ்",
+        netPayable: "நிகர ஆன்-ரோடு விலை",
+        claimExBtn: "எக்ஸ்சேஞ்ச் போனஸை லாக் செய்"
+      }
+    };
+
+    const state = {
+      lang: "en",
+      branch: "pallikaranai",
+      activeTab: "emi",
+      category: "All",
+      selectedVehicleId: "apache1604v",
+      selectedVariantIdx: 0,
+      downPayment: 25000,
+      tenure: 36,
+      rate: 9.5,
+      exCond: "good",
+      leads: [
+        {
+          type: "WhatsApp Quote",
+          branch: "Pallikaranai",
+          customer: "Aravind R (98401XXXXX)",
+          detail: "TVS Apache RTR 160 4V • ₹1,39,321 On-Road",
+          time: "Just now"
+        }
+      ]
+    };
+
+    const fmtINR = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    function addLead(type, customer, detail) {
+      state.leads.unshift({
+        type,
+        branch: BRANCHES[state.branch].name,
+        customer,
+        detail,
+        time: "Just now"
+      });
+      document.getElementById("leadsCountBadge").textContent = state.leads.length;
+      renderLeads();
+    }
+
+    function renderVehicleIcon(category) {
+      if (category === "Scooters" || category === "Electric") {
+        return `<svg viewBox="0 0 64 40" class="w-14 h-9 text-blue-800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="30" r="6"/><circle cx="49" cy="30" r="6"/><path d="M21 30h16l5-14h7"/><path d="M15 24c2-6 8-8 14-8h6l3 8"/><path d="M44 10l4 6"/></svg>`;
+      }
+      if (category === "Mopeds") {
+        return `<svg viewBox="0 0 64 40" class="w-14 h-9 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="30" r="6"/><circle cx="49" cy="30" r="6"/><path d="M21 30h22l-5-12H24l-5 12z"/><path d="M42 12l4 12"/><path d="M22 18h8"/></svg>`;
+      }
+      return `<svg viewBox="0 0 64 40" class="w-14 h-9 text-red-600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="30" r="6.5"/><circle cx="49" cy="30" r="6.5"/><path d="M21 30h14l8-13-14-3-8 10"/><path d="M39 11l6 6"/><path d="M15 23l10-6"/></svg>`;
+    }
+
+    function renderVehicles() {
+      const grid = document.getElementById("vehicleGrid");
+      const list = state.category === "All" ? VEHICLES : VEHICLES.filter(v => v.category === state.category);
+      grid.innerHTML = list.map(v => {
+        const active = v.id === state.selectedVehicleId;
+        const base = v.variants[0];
+        const dots = v.colors.map(c => `<span class="w-3 h-3 rounded-full border border-slate-300 inline-block" style="background:${c}"></span>`).join("");
+        return `
+          <div data-vid="${v.id}" class="vehicle-card cursor-pointer rounded-2xl bg-white p-4 border-2 transition ${active ? "border-blue-700 shadow-md ring-2 ring-blue-100" : "border-slate-200 hover:border-blue-300"}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${v.category}</span>
+                <h4 class="font-bold text-slate-900 text-base mt-0.5">${v.name}</h4>
+                <p class="text-xs text-slate-500 mt-0.5">${v.spec}</p>
+              </div>
+              ${renderVehicleIcon(v.category)}
+            </div>
+            <div class="mt-3 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">${dots}</div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${v.stock}</span>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-end justify-between">
+              <div>
+                <p class="text-[11px] text-slate-500">Chennai On-Road</p>
+                <p class="text-lg font-extrabold text-blue-900">${fmtINR(base.onRoad)}</p>
+              </div>
+              <span class="text-xs font-bold ${active ? "text-blue-700" : "text-slate-600"}">${active ? "Selected ✓" : "Select →"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".vehicle-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.selectedVehicleId = card.dataset.vid;
+          state.selectedVariantIdx = 0;
+          syncCalculator();
+          renderVehicles();
+        });
+      });
+    }
+
+    function syncCalculator() {
+      const v = VEHICLES.find(x => x.id === state.selectedVehicleId) || VEHICLES[0];
+      document.getElementById("calcModelName").textContent = v.name;
+      document.getElementById("calcStockTag").textContent = `${v.stock} • ${BRANCHES[state.branch].name}`;
+
+      const varSelect = document.getElementById("variantSelect");
+      varSelect.innerHTML = v.variants.map((vr, idx) => `<option value="${idx}" ${idx === state.selectedVariantIdx ? "selected" : ""}>${vr.name} — ${fmtINR(vr.onRoad)}</option>`).join("");
+
+      const variant = v.variants[state.selectedVariantIdx] || v.variants[0];
+      const rtoIns = variant.onRoad - variant.ex;
+
+      document.getElementById("breakEx").textContent = fmtINR(variant.ex);
+      document.getElementById("breakRto").textContent = fmtINR(rtoIns);
+      document.getElementById("breakOnRoad").textContent = fmtINR(variant.onRoad);
+
+      const dpSlider = document.getElementById("dpSlider");
+      const maxDp = Math.max(20000, Math.round(variant.onRoad * 0.5 / 1000) * 1000);
+      dpSlider.max = maxDp;
+      if (state.downPayment > maxDp) state.downPayment = Math.round(maxDp * 0.5 / 1000) * 1000;
+      if (state.downPayment < 10000) state.downPayment = 10000;
+      dpSlider.value = state.downPayment;
+      document.getElementById("dpValue").textContent = fmtINR(state.downPayment);
+      document.getElementById("rateValue").textContent = `${state.rate}%`;
+
+      const principal = Math.max(0, variant.onRoad - state.downPayment);
+      const r = state.rate / 12 / 100;
+      const n = state.tenure;
+      const emi = principal === 0 ? 0 : (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const totalInterest = Math.max(0, emi * n - principal);
+
+      document.getElementById("emiResult").innerHTML = `${fmtINR(emi)}<span class="text-xs font-normal text-blue-200">/mo</span>`;
+      document.getElementById("loanResult").textContent = fmtINR(principal);
+      document.getElementById("intResult").textContent = fmtINR(totalInterest);
+    }
+
+    function renderReadyStock() {
+      const branch = BRANCHES[state.branch];
+      document.getElementById("stockBranchTitle").textContent = `${branch.name} Ready Stock`;
+      const container = document.getElementById("readyStockList");
+      container.innerHTML = VEHICLES.map(v => {
+        const dots = v.colors.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-slate-300" style="background:${c}"></span>`).join("");
+        return `
+          <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-900 text-sm">${v.name}</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xs text-slate-500">Available colors:</span>
+                <div class="flex gap-1">${dots}</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${v.delivery}</span>
+              <p class="text-xs text-slate-500 mt-1">From ${fmtINR(v.variants[0].onRoad)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTracker(jobId) {
+      const box = document.getElementById("trackerResult");
+      const job = JOB_CARDS[jobId.trim().toUpperCase()];
+      const stages = ["Check-In", "Inspection", "Servicing", "Washing", "Ready"];
+      if (!job) {
+        box.innerHTML = `<p class="text-sm text-rose-700 font-semibold">No job card found for "${jobId}". Try <strong>TVS-PK-104</strong> or <strong>TVS-VL-208</strong>.</p>`;
+        return;
+      }
+      const stepsHtml = stages.map((st, idx) => {
+        const done = idx <= job.stageIndex;
+        return `
+          <div class="flex-1 text-center">
+            <div class="w-7 h-7 mx-auto rounded-full flex items-center justify-center text-xs font-bold ${done ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-500"}">
+              ${done ? "✓" : idx + 1}
+            </div>
+            <p class="text-[11px] font-semibold mt-1 ${done ? "text-emerald-800" : "text-slate-500"}">${st}</p>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">Job Card: ${job.id}</p>
+            <p class="font-bold text-slate-900 text-sm">${job.vehicle}</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-900">${job.eta}</span>
+        </div>
+        <div class="flex items-start justify-between gap-1 pt-2">${stepsHtml}</div>
+        <p class="text-xs text-slate-600 pt-1 border-t border-slate-200">Assigned Advisor: <strong>${job.advisor}</strong></p>
+      `;
+    }
+
+    function updateExchange() {
+      const baseMap = { scooter: 46000, commuter: 48000, sports: 68000, moped: 24000 };
+      const type = document.getElementById("oldType").value;
+      const year = parseInt(document.getElementById("oldYear").value, 10);
+      const age = Math.max(1, 2026 - year);
+      const condFactor = state.exCond === "excellent" ? 1.12 : state.exCond === "good" ? 1.0 : 0.85;
+      const rawVal = baseMap[type] * Math.pow(0.89, age - 1) * condFactor;
+      const estVal = Math.max(12000, Math.round(rawVal / 500) * 500);
+      const bonus = type === "sports" ? 5000 : 4000;
+
+      const targetId = document.getElementById("exTargetModel").value || VEHICLES[0].id;
+      const targetVeh = VEHICLES.find(v => v.id === targetId) || VEHICLES[0];
+      const net = Math.max(0, targetVeh.variants[0].onRoad - estVal - bonus);
+
+      document.getElementById("exOldVal").textContent = fmtINR(estVal);
+      document.getElementById("exBonusVal").textContent = `+ ${fmtINR(bonus)}`;
+      document.getElementById("exNetPrice").textContent = fmtINR(net);
+    }
+
+    function renderLeads() {
+      const list = document.getElementById("leadsList");
+      list.innerHTML = state.leads.map(l => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">${l.type}</span>
+              <span class="text-xs font-semibold text-slate-500">${l.branch}</span>
+            </div>
+            <p class="font-bold text-sm text-slate-900 mt-1">${l.customer}</p>
+            <p class="text-xs text-slate-600">${l.detail}</p>
+          </div>
+          <span class="text-[11px] text-slate-400 font-medium">${l.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function applyLanguage() {
+      const dict = I18N[state.lang];
+      document.getElementById("langToggle").textContent = state.lang === "en" ? "தமிழ்" : "English";
+      document.getElementById("hdrTitle").textContent = dict.hdrTitle;
+      document.getElementById("leadsBtnLabel").textContent = dict.leadsBtnLabel;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function init() {
+      // Populate dropdowns
+      const modelOptions = VEHICLES.map(v => `<option value="${v.id}">${v.name}</option>`).join("");
+      document.getElementById("trVehicle").innerHTML = modelOptions;
+      document.getElementById("srvModel").innerHTML = modelOptions;
+      document.getElementById("exTargetModel").innerHTML = modelOptions;
+
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("trDate").value = today;
+      document.getElementById("srvDate").value = today;
+
+      // Branch Switcher
+      document.getElementById("branchSelect").addEventListener("change", (e) => {
+        state.branch = e.target.value;
+        document.getElementById("hdrAddress").textContent = BRANCHES[state.branch].address;
+        syncCalculator();
+        renderReadyStock();
+        showToast(`Switched showroom to ${BRANCHES[state.branch].name}`);
+      });
+
+      // Language Toggle
+      document.getElementById("langToggle").addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "ta" : "en";
+        applyLanguage();
+      });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.remove("tab-active");
+            b.classList.add("text-blue-100");
+          });
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-blue-100");
+          document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+          document.getElementById(`panel-${state.activeTab}`).classList.remove("hidden");
+        });
+      });
+
+      // Category Filters
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          document.querySelectorAll(".cat-btn").forEach(b => {
+            b.className = "cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100";
+          });
+          btn.className = "cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-900 text-white";
+          renderVehicles();
+        });
+      });
+
+      // Calculator Events
+      document.getElementById("variantSelect").addEventListener("change", (e) => {
+        state.selectedVariantIdx = parseInt(e.target.value, 10) || 0;
+        syncCalculator();
+      });
+      document.getElementById("dpSlider").addEventListener("input", (e) => {
+        state.downPayment = parseInt(e.target.value, 10);
+        syncCalculator();
+      });
+      document.getElementById("rateSlider").addEventListener("input", (e) => {
+        state.rate = parseFloat(e.target.value);
+        syncCalculator();
+      });
+      document.querySelectorAll(".tenure-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.tenure = parseInt(btn.dataset.months, 10);
+          document.querySelectorAll(".tenure-btn").forEach(b => {
+            b.className = "tenure-btn py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50";
+          });
+          btn.className = "tenure-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-900 text-white border border-blue-900";
+          syncCalculator();
+        });
+      });
+
+      // WhatsApp Quote
+      document.getElementById("sendQuoteBtn").addEventListener("click", () => {
+        const name = document.getElementById("quoteName").value.trim() || "Walk-in Customer";
+        const phone = document.getElementById("quotePhone").value.trim() || "98XXXXXXXX";
+        const v = VEHICLES.find(x => x.id === state.selectedVehicleId) || VEHICLES[0];
+        const vr = v.variants[state.selectedVariantIdx] || v.variants[0];
+        const emiText = document.getElementById("emiResult").textContent;
+        addLead("WhatsApp Quote", `${name} (${phone})`, `${v.name} (${vr.name}) • ${fmtINR(vr.onRoad)} • EMI ${emiText}`);
+        showToast(`Quote sent to ${BRANCHES[state.branch].name} sales team!`);
+      });
+
+      // Test Ride Form
+      document.getElementById("testRideForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const vId = document.getElementById("trVehicle").value;
+        const v = VEHICLES.find(x => x.id === vId);
+        const date = document.getElementById("trDate").value;
+        const slot = document.getElementById("trSlot").value;
+        const name = document.getElementById("trName").value.trim();
+        const phone = document.getElementById("trPhone").value.trim();
+        const ticket = "TR-" + Math.floor(1000 + Math.random() * 9000);
+        addLead("Test Ride", `${name} (${phone})`, `${v.name} on ${date} (${slot})`);
+        const conf = document.getElementById("trConfirmation");
+        conf.innerHTML = `<strong>Confirmed (${ticket}):</strong> ${v.name} test ride booked at ${BRANCHES[state.branch].name} on ${date}, ${slot}.`;
+        conf.classList.remove("hidden");
+        showToast("Test Ride booked & added to Dealer Leads!");
+      });
+
+      // Service Tracker & Booking
+      document.getElementById("trackJobBtn").addEventListener("click", () => {
+        renderTracker(document.getElementById("jobIdInput").value);
+      });
+      document.querySelectorAll(".sample-job").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("jobIdInput").value = btn.dataset.job;
+          renderTracker(btn.dataset.job);
+        });
+      });
+      document.getElementById("serviceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const reg = document.getElementById("srvReg").value.trim().toUpperCase();
+        const mId = document.getElementById("srvModel").value;
+        const v = VEHICLES.find(x => x.id === mId);
+        const sType = document.getElementById("srvType").value;
+        const date = document.getElementById("srvDate").value;
+        const phone = document.getElementById("srvPhone").value.trim();
+        addLead("Service Slot", `${reg} (${phone})`, `${v.name} • ${sType} on ${date}`);
+        const conf = document.getElementById("srvConfirmation");
+        conf.innerHTML = `<strong>Service Booked:</strong> ${reg} (${v.name}) scheduled for ${sType} on ${date} at ${BRANCHES[state.branch].name}.`;
+        conf.classList.remove("hidden");
+        showToast("Service slot booked!");
+      });
+
+      // Exchange Estimator
+      ["oldType", "oldYear", "exTargetModel"].forEach(id => {
+        document.getElementById(id).addEventListener("change", updateExchange);
+      });
+      document.querySelectorAll(".cond-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.exCond = btn.dataset.cond;
+          document.querySelectorAll(".cond-btn").forEach(b => {
+            b.className = "cond-btn py-2 rounded-xl text-xs font-semibold border border-slate-200 hover:bg-slate-50";
+          });
+          btn.className = "cond-btn py-2 rounded-xl text-xs font-semibold bg-blue-900 text-white border border-blue-900";
+          updateExchange();
+        });
+      });
+      document.getElementById("claimExBtn").addEventListener("click", () => {
+        const name = document.getElementById("exName").value.trim() || "Walk-in Customer";
+        const phone = document.getElementById("exPhone").value.trim() || "98XXXXXXXX";
+        const oldVal = document.getElementById("exOldVal").textContent;
+        const targetId = document.getElementById("exTargetModel").value;
+        const v = VEHICLES.find(x => x.id === targetId);
+        addLead("Exchange Lead", `${name} (${phone})`, `Est. ${oldVal} + Bonus toward ${v.name}`);
+        showToast("Exchange request sent to showroom!");
+      });
+
+      // Leads Modal
+      document.getElementById("openLeadsBtn").addEventListener("click", () => {
+        renderLeads();
+        document.getElementById("leadsModal").classList.remove("hidden");
+      });
+      document.getElementById("closeLeadsBtn").addEventListener("click", () => {
+        document.getElementById("leadsModal").classList.add("hidden");
+      });
+      document.getElementById("leadsModal").addEventListener("click", (e) => {
+        if (e.target.id === "leadsModal") document.getElementById("leadsModal").classList.add("hidden");
+      });
+
+      // Initial renders
+      renderVehicles();
+      syncCalculator();
+      renderReadyStock();
+      renderTracker("TVS-PK-104");
+      updateExchange();
+      renderLeads();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
